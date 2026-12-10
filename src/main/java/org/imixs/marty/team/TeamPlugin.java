@@ -315,12 +315,16 @@ public class TeamPlugin extends AbstractPlugin {
         }
 
         // clean old values
+        workItem.removeItem("space.name");
+        workItem.removeItem("space.parent.name");
+        workItem.removeItem("space.parent.ref");
         workItem.removeItem("space.team");
         workItem.removeItem("space.manager");
         workItem.removeItem("space.assist");
         workItem.removeItem("space.team.label");
         workItem.removeItem("space.manager.label");
         workItem.removeItem("space.assist.label");
+
         workItem.removeItem("process.team");
         workItem.removeItem("process.manager");
         workItem.removeItem("process.assist");
@@ -328,7 +332,6 @@ public class TeamPlugin extends AbstractPlugin {
         workItem.removeItem("process.manager.label");
         workItem.removeItem("process.assist.label");
         workItem.removeItem("process.name");
-        workItem.removeItem("space.name");
 
         workItem.removeItem(WorkflowService.UNIQUEIDREF);
 
@@ -367,6 +370,13 @@ public class TeamPlugin extends AbstractPlugin {
 
                     workItem.appendItemValueUnique("space.name", entity.getItemValue("space.name"));
                     workItem.appendItemValueUnique("space.parent.name", entity.getItemValue("space.parent.name"));
+
+                    // if the space has a parent space we copy the reference number
+                    if (!entity.getItemValueString(WorkflowService.UNIQUEIDREF).isBlank()) {
+                        // save the parent
+                        workItem.appendItemValueUnique("space.parent.ref",
+                                entity.getItemValueString(WorkflowService.UNIQUEIDREF));
+                    }
 
                 }
 
